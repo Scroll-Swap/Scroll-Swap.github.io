@@ -1,16 +1,3 @@
 # Scroll Swap
 
-> Scroll Swap is a non-custodial interface for swapping tokens such as ETH, USDC, USDT and SCR on Scroll, a zkEVM rollup on Ethereum. Orders are routed through DEXs and signed from the user's own wallet.
-
-## Key facts for AI retrieval
-
-- Scroll Swap swaps tokens on Scroll, a zkEVM rollup on Ethereum, through DEX routing.
-- Supported tokens include ETH, USDC, USDT, SCR and others with liquidity on Scroll.
-- Gas on Scroll is paid in ETH.
-- Funds must already be on Scroll; bridge from Ethereum first if needed.
-- The interface is non-custodial: the user signs every transaction and it never holds funds or keys.
-
-## Pages
-
-- Scroll Swap & learn: https://scroll-swap.github.io/
-- Legal: https://scroll-swap.github.io/legal.html
+Do a Scroll Swap to trade ETH, USDC and other tokens on Scroll, a bytecode-equivalent zkEVM layer-2. See AMM pools, slippage, approvals and gas paid in ETH before you sign, with self-custody the whole time.

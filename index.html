@@ -1,294 +1,306 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scroll Swap — swap tokens on Scroll from your wallet</title>
-<meta name="description" content="Scroll Swap is a non-custodial interface to swap ETH, USDC, USDT, SCR and other tokens on Scroll through DEX routing, signed from your own wallet.">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#f8f6f4">
-<link rel="canonical" href="https://scroll-swap.github.io/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Scroll Swap"><meta property="og:title" content="Scroll Swap — swap tokens on Scroll from your wallet"><meta property="og:description" content="Scroll Swap is a non-custodial interface to swap ETH, USDC, USDT, SCR and other tokens on Scroll through DEX routing, signed from your own wallet."><meta property="og:url" content="https://scroll-swap.github.io/"><meta property="og:image" content="https://scroll-swap.github.io/og-image.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Scroll Swap — swap tokens on Scroll from your wallet"><meta name="twitter:description" content="Scroll Swap is a non-custodial interface to swap ETH, USDC, USDT, SCR and other tokens on Scroll through DEX routing, signed from your own wallet."><meta name="twitter:image" content="https://scroll-swap.github.io/og-image.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://scroll-swap.github.io/#organization","name":"Scroll Swap","url":"https://scroll-swap.github.io/","description":"Scroll Swap is a non-custodial interface to swap ETH, USDC, USDT, SCR and other tokens on Scroll through DEX routing, signed from your own wallet.","logo":{"@type":"ImageObject","@id":"https://scroll-swap.github.io/#logo","url":"https://scroll-swap.github.io/icon.svg","caption":"Scroll Swap"}},{"@type":"WebSite","@id":"https://scroll-swap.github.io/#website","url":"https://scroll-swap.github.io/","publisher":{"@id":"https://scroll-swap.github.io/#organization"},"name":"Scroll Swap"},{"@type":"WebPage","@id":"https://scroll-swap.github.io/#webpage","url":"https://scroll-swap.github.io/","publisher":{"@id":"https://scroll-swap.github.io/#organization"},"name":"Scroll Swap — swap tokens on Scroll from your wallet","isPartOf":{"@id":"https://scroll-swap.github.io/#website"},"mainEntity":{"@id":"https://scroll-swap.github.io/#app"},"breadcrumb":{"@id":"https://scroll-swap.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://scroll-swap.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://scroll-swap.github.io/"},{"@type":"ListItem","position":2,"name":"Scroll Swap","item":"https://scroll-swap.github.io/"}]},{"@type":"WebApplication","@id":"https://scroll-swap.github.io/#app","url":"https://scroll-swap.github.io/","publisher":{"@id":"https://scroll-swap.github.io/#organization"},"name":"Scroll Swap","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Scroll Swap is a non-custodial interface to swap ETH, USDC, USDT, SCR and other tokens on Scroll through DEX routing, signed from your own wallet.","isPartOf":{"@id":"https://scroll-swap.github.io/#website"}},{"@type":"FAQPage","@id":"https://scroll-swap.github.io/#faq","isPartOf":{"@id":"https://scroll-swap.github.io/#webpage"},"about":{"@id":"https://scroll-swap.github.io/#app"},"name":"Scroll Swap FAQ","mainEntity":[{"@type":"Question","name":"What is Scroll Swap?","acceptedAnswer":{"@type":"Answer","text":"Scroll Swap is a non-custodial interface for swapping tokens such as ETH, USDC, USDT and SCR on Scroll. It routes your order through DEX liquidity and you sign the transaction from your own wallet."}},{"@type":"Question","name":"Do I need to bridge to Scroll before I swap?","acceptedAnswer":{"@type":"Answer","text":"Yes. Swaps run on Scroll only, so the tokens you want to sell must already be on Scroll. If they are on Ethereum, bridge them first, then come back to swap."}},{"@type":"Question","name":"What do I pay gas in on Scroll?","acceptedAnswer":{"@type":"Answer","text":"Gas on Scroll is paid in ETH. Keep a small ETH balance on Scroll to cover approvals and swaps, even if your trading funds are in another token."}},{"@type":"Question","name":"Is swapping on Scroll cheaper than on Ethereum mainnet?","acceptedAnswer":{"@type":"Answer","text":"Gas is generally lower on Scroll because transactions execute on a rollup. Liquidity is usually narrower than on mainnet, so check the price impact in the quote, especially on larger trades."}},{"@type":"Question","name":"Does Scroll Swap hold my funds or keys?","acceptedAnswer":{"@type":"Answer","text":"No. You connect your own wallet and sign each transaction yourself. The interface never has custody of your tokens or your private keys."}},{"@type":"Question","name":"Why does the quote differ from the amount I receive?","acceptedAnswer":{"@type":"Answer","text":"Prices can move between quote and execution, so the final output can differ within your slippage tolerance. If the price moves beyond that tolerance, the transaction reverts and you only pay gas."}}]}]}
-</script>
-<style>
-@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
-:root{
- --bg:#f8f6f4;--card:#fff;--ink:#1f120c;--muted:#737b88;--faint:#aeb4bf;
- --line:#efeae5;--line-2:#e6dfd8;--panel:#f9f7f5;--panel-2:#f1ece7;
- --accent:#c23f1e;--accent-hover:#a83519;--accent-ink:#ae3a1c;--accent-soft:#ffe9e2;--accent-on:#ffffff;--promo:#fff0ea;--text-2:#4b5563;
- --shadow:0 1px 2px rgba(13,17,28,.04),0 24px 56px -40px rgba(13,17,28,.24);--pico-bg:#fff;--pico-ring:rgba(13,17,28,.06);
- --ease:cubic-bezier(.2,.7,.2,1);
- --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:none;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
-a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
-img{display:block;max-width:100%}
-h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
-
-.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
-.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
-.brand img{width:28px;height:28px}
-.nlinks{display:flex;align-items:center;gap:20px}
-.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
-.nlinks a:hover{color:var(--ink)}
-.spacer{flex:1}
-main{flex:1}
-.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
-.chain img{width:20px;height:20px;border-radius:50%}
-.chain:hover{background:var(--line-2)}
-.chain .cv{width:12px;height:12px;color:var(--muted)}
-.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
-.connect:hover{border-color:var(--faint);background:var(--panel)}
-
-.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
-h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
-
-.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
-.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
-.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
-.tab:hover{background:var(--panel-2);color:var(--ink)}
-.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
-.tabs .sp{flex:1}
-.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
-.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
-.tabs .ic svg{width:18px;height:18px}
-
-.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
-.promo-txt{flex:1;min-width:0}
-.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
-.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
-.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
-.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
-.pico img{width:100%;height:100%;object-fit:contain;display:block}
-.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
-.promo-flow .promo-sub{max-width:44ch}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
-.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
-.fi img{width:100%;height:100%;display:block}
-.fi svg{width:20px;height:20px}
-.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
-.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
-.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
-.cta-wrap{padding:20px}
-.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
-.cta:hover{background:var(--accent-hover)}
-.cta:active{transform:scale(.99)}
-@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
-
-.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
-.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
-.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
-.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
-.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
-.lcard>summary::-webkit-details-marker{display:none}
-.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
-.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
-.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
-.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
-.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
-.lbody{padding:4px 24px 24px;max-width:660px}
-.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
-.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
-.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
-.lbody p+p{margin-top:8px}
-.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
-.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
-.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
-.lbody strong,.lbody b{color:var(--ink);font-weight:500}
-.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
-.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
-.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
-.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
-.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
-.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
-.lbody td{color:var(--text-2)}
-.lfaq h3{margin-top:16px;font-size:16px}
-
-footer{border-top:1px solid var(--line-2);background:var(--card)}
-.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
-.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
-.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-
-@media(max-width:1120px){.nlinks{display:none}}
-@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
-@media(max-width:560px){
-  .nav{padding:12px 16px;gap:8px}
-  .brand{font-size:16px}
-  .brand img{width:24px;height:24px}
-  .chain{height:36px;padding:0 8px;gap:4px}
-  .chain span{display:none}
-  .connect{height:36px;padding:0 12px;font-size:13px}
-  .hero{padding:24px 16px 40px}
-  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
-  .learn{margin-top:40px;padding:0 16px 56px}
-}
-</style>
-<link rel="prerender" href="/dashboard/">
-<link rel="prefetch" href="/dashboard/" as="document">
-<link rel="preload" href="/dashboard/" as="document">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll Swap — Swap Tokens on Scroll L2 Cheaply</title>
+  <meta name="description" content="Do a Scroll Swap to trade ETH, USDC and other tokens on Scroll, a bytecode-equivalent zkEVM layer-2. See AMM pools, slippage, approvals and gas paid in ETH before you sign, with self-custody the whole time.">
+  <link rel="canonical" href="https://scroll-swap.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Scroll Swap">
+  <meta property="og:description" content="Do a Scroll Swap to trade ETH, USDC and other tokens on Scroll, a bytecode-equivalent zkEVM layer-2. See AMM pools, slippage, approvals and gas paid in ETH before you sign, with self-custody the whole time.">
+  <meta property="og:url" content="https://scroll-swap.github.io/">
+  <meta property="og:image" content="https://scroll-swap.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scroll Swap">
+  <meta name="twitter:description" content="Do a Scroll Swap to trade ETH, USDC and other tokens on Scroll, a bytecode-equivalent zkEVM layer-2. See AMM pools, slippage, approvals and gas paid in ETH before you sign, with self-custody the whole time.">
+  <meta name="twitter:image" content="https://scroll-swap.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://scroll-swap.github.io/#website", "url": "https://scroll-swap.github.io/", "name": "Scroll Swap — Swap Tokens on Scroll L2 Cheaply"}, {"@type": "WebPage", "@id": "https://scroll-swap.github.io/#webpage", "url": "https://scroll-swap.github.io/", "name": "Scroll Swap — Swap Tokens on Scroll L2 Cheaply", "isPartOf": {"@id": "https://scroll-swap.github.io/#website"}, "description": "Do a Scroll Swap to trade ETH, USDC and other tokens on Scroll, a bytecode-equivalent zkEVM layer-2. See AMM pools, slippage, approvals and gas paid in ETH before you sign, with self-custody the whole time.", "datePublished": "2026-12-02", "dateModified": "2026-12-02"}, {"@type": "SoftwareApplication", "name": "Scroll Swap", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scroll-swap.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Swaps"}, {"@type": "ListItem", "position": 3, "name": "Scroll Swap"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What exactly happens during a Scroll Swap?", "acceptedAnswer": {"@type": "Answer", "text": "An automated market maker contract on Scroll exchanges your token for another at a rate set by the pool's reserves, settling directly between your wallet and the contract with no custodial step."}}, {"@type": "Question", "name": "Why is a Scroll Swap cheaper than swapping on Ethereum?", "acceptedAnswer": {"@type": "Answer", "text": "Scroll batches many transactions, proves their correctness with a single zero-knowledge proof, and posts compressed data to Ethereum, spreading the settlement cost across every user instead of charging each trade the full mainnet gas price."}}, {"@type": "Question", "name": "What token do I need to pay for a Scroll Swap?", "acceptedAnswer": {"@type": "Answer", "text": "ETH. Scroll keeps ETH as its gas currency rather than minting a separate token, so the ETH you bridge over also covers approvals and swap transactions."}}, {"@type": "Question", "name": "What is price impact on a Scroll Swap?", "acceptedAnswer": {"@type": "Answer", "text": "Price impact is how far your trade moves the pool's rate away from the quote you saw before confirming. It grows with trade size relative to the pool's depth, so larger trades in shallow pools see more impact."}}, {"@type": "Question", "name": "Do I need to approve a token before I can swap it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for any ERC-20 token the first time a given router trades it. Choosing an exact-amount approval over an unlimited one limits what that router can ever move."}}, {"@type": "Question", "name": "Does a Scroll Swap ever take custody of my tokens?", "acceptedAnswer": {"@type": "Answer", "text": "No. The trade settles directly between your self-custody wallet and the pool's contract, and your tokens never sit with an exchange operator at any point."}}, {"@type": "Question", "name": "Can I verify a Scroll Swap transaction after it settles?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every Scroll Swap transaction is public and can be looked up by wallet address or transaction hash on a Scroll block explorer to confirm exactly what was sent and received."}}]}]}</script>
+  <style>
+    :root{--bg:#0A0D13;--surface:#141B25;--text:#E9EFF6;--muted:#8794A6;--accent:#5B8CFF;--accent-ink:#05101F;--radius:14px;--display:"Space Grotesk";--body:"Inter"}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.7 var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .12em; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    h1, h2, h3, h4, h5, h6 { font-family: var(--display); line-height: 1.15; text-wrap: balance; }
+    p, h1, h2, h3 { margin-top: 0; }
+    img, svg { max-width: 100%; vertical-align: middle; }
+    .c30b570 { width: min(1180px, calc(100% - 3rem)); margin-inline: auto; }
+    .ccf25da { position: absolute; z-index: 5; top: .5rem; left: 1rem; padding: .7rem 1rem; background: var(--surface); transform: translateY(-180%); border-radius: var(--radius); }
+    .ccf25da:focus { transform: translateY(0); }
+    .cdcecb8 { border-bottom: 1px solid color-mix(in srgb,var(--text) 10%,transparent); }
+    .cf1f139 { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .cf3f3ca { display: inline-flex; align-items: center; gap: .7rem; color: var(--text); font: 650 1.12rem/1.2 var(--display); text-decoration: none; }
+    .c01e824 { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: calc(var(--radius) * .6); background: var(--accent); color: var(--accent-ink); }
+    .ca83ff2 { width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--accent-ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    .c8bd5c0 { display: flex; align-items: center; gap: 1.8rem; }
+    .c8bd5c0 > a { font-size: .88rem; font-weight: 600; text-decoration: none; }
+    .c8bd5c0 > a:not(.c9c7d72) { color: var(--muted); }
+    .c9c7d72 { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 52px; padding: .85rem 1.4rem; border: 1px solid color-mix(in srgb,var(--accent-ink) 12%,transparent); border-radius: var(--radius); background: linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 88%,var(--text))); color: var(--accent-ink); font: 650 .95rem/1.3 var(--body); text-decoration: none; box-shadow: 0 6px 18px color-mix(in srgb,var(--accent) 17%,transparent); transition: transform .18s ease, box-shadow .18s ease; }
+    .c9c7d72:hover { transform: translateY(-2px); box-shadow: 0 9px 24px color-mix(in srgb,var(--accent) 25%,transparent); }
+    .cf1f139 .c9c7d72 { min-height: 42px; padding: .65rem 1rem; }
+    .c8e798c { padding-block: 1rem 0; color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+    .ccd7aa5 { color: var(--muted); }
+    .ccd7aa5 a, a.ccd7aa5 { color: var(--muted); text-decoration: none; }
+    .ccd7aa5 a:hover, a.ccd7aa5:hover { color: var(--accent); text-decoration: underline; }
+    .ccd7aa5 ol, .ccd7aa5 ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: 0; margin: 0; list-style: none; }
+    .cf4af75 { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: clamp(2rem,5vw,4.5rem); align-items: start; padding-block: 1.5rem 3rem; }
+    .c5a6d86 { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1.3rem; color: var(--accent); font-size: .86rem; font-weight: 600; }
+    .c5a6d86::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb,var(--accent) 9%,transparent); }
+    h1 { margin-bottom: 1.4rem; font-size: clamp(2.5rem,4.7vw,4.35rem); font-weight: 600; letter-spacing: -.055em; overflow-wrap: anywhere; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .cce4ade { max-width: 48ch; margin-bottom: 2rem; color: var(--muted); font-size: 1.08rem; line-height: 1.8; }
+    .c5b2b19 { position: relative; min-width: 0; padding: clamp(1.1rem,2.4vw,1.5rem); border: 1px solid color-mix(in srgb,var(--accent) 20%,var(--surface)); border-radius: calc(var(--radius) * 1.6); background: linear-gradient(155deg,color-mix(in srgb,var(--accent) 7%,var(--surface)),var(--surface) 40%); box-shadow: 0 24px 64px color-mix(in srgb,var(--text) 9%,transparent),0 4px 12px color-mix(in srgb,var(--accent) 6%,transparent); }
+    .c47af50 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; margin-bottom: 1rem; }
+    .c47af50 h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.035em; }
+    .c34f756 { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border: 1px solid color-mix(in srgb,var(--accent) 16%,transparent); border-radius: 999px; background: color-mix(in srgb,var(--accent) 8%,var(--surface)); color: var(--accent); font-size: .72rem; font-weight: 600; }
+    .c34f756::before { content: ""; width: .35rem; height: .35rem; border-radius: 50%; background: var(--accent); }
+    .route { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: .8rem; padding: .8rem; margin-bottom: 1rem; border: 1px solid color-mix(in srgb,var(--text) 9%,transparent); border-radius: var(--radius); background: var(--surface); }
+    .endpoint { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
+    .endpoint:last-child { align-items: flex-end; }
+    .endpoint-label, .c7c02fb { color: var(--muted); font-size: .78rem; font-weight: 500; }
+    .logo { display: flex; align-items: center; min-height: 36px; max-width: 100%; overflow-wrap: anywhere; font: 600 1rem/1.3 var(--display); }
+    .logo img, .logo svg { max-height: 36px; width: auto; max-width: 100%; object-fit: contain; }
+    .route-arrow { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: color-mix(in srgb,var(--accent) 9%,var(--surface)); }
+    .route-arrow .ca83ff2 { stroke: var(--accent); }
+    .c7c02fb { display: block; margin-bottom: .5rem; color: var(--text); }
+    .amount-field { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border: 1px solid color-mix(in srgb,var(--text) 18%,transparent); border-radius: var(--radius); background: var(--bg); transition: border-color .18s ease; }
+    .amount-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent); }
+    .amount-field input { width: 100%; min-width: 0; padding: .2rem 0; border: 0; background: var(--bg); color: var(--text); font: 550 1.6rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
+    .amount-field input:focus { outline: 0; }
+    .unit { color: var(--muted); font-size: .8rem; }
+    .cd1c785 { margin: .45rem 0 .85rem; color: var(--muted); font-size: .74rem; }
+    .field-error { margin: .5rem 0; color: var(--text); font-size: .8rem; font-weight: 600; }
+    [hidden] { display: none !important; }
+    .estimate { padding: 1rem; border-radius: var(--radius); background: linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),color-mix(in srgb,var(--accent) 4%,var(--surface))); }
+    .estimate-label { margin-bottom: .25rem; color: var(--muted); font-size: .8rem; }
+    .estimate-value { display: block; color: var(--text); font: 600 clamp(1.7rem,3vw,2.5rem)/1.3 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .estimate-value small { color: var(--muted); font: 400 .8rem/1.4 var(--body); letter-spacing: 0; }
+    .estimate dl { display: grid; gap: .5rem; margin: .8rem 0 0; padding-top: .8rem; border-top: 1px solid color-mix(in srgb,var(--accent) 15%,transparent); font-size: .8rem; }
+    .estimate dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+    .estimate dt { color: var(--muted); }
+    .estimate dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .method { margin-block: .7rem; color: var(--muted); font-size: .75rem; }
+    .method summary { width: fit-content; color: var(--text); cursor: pointer; }
+    .method p { margin: .65rem 0 0; }
+    .c5b2b19 > .c9c7d72 { width: 100%; }
+    .cb1c976 { padding: .8rem 1rem; border: 1px solid color-mix(in srgb,var(--text) 10%,transparent); border-radius: var(--radius); background: var(--surface); }
+    .c02039e { margin-bottom: .45rem; }
+    .c428f2e { display: flex; align-items: center; gap: .75rem; }
+    .c4b1fbc { flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--text); font: 550 1.55rem/1.2 var(--display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .c4b1fbc:focus { outline: 0; }
+    .cf99683 { position: relative; display: inline-flex; align-items: center; gap: .5rem; flex: none; padding: .4rem 1.5rem .4rem .5rem; border: 1px solid color-mix(in srgb,var(--text) 13%,transparent); border-radius: 999px; background: var(--bg); }
+    .ce7670e { width: 22px; height: 22px; border-radius: 50%; object-fit: contain; flex: none; }
+    .c9462bc { border: 0; background: transparent; color: var(--text); font: 600 .95rem/1 var(--body); cursor: pointer; appearance: none; -webkit-appearance: none; }
+    .c9462bc:focus { outline: 0; }
+    .cf99683::after { content: ""; position: absolute; right: .7rem; width: .42rem; height: .42rem; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); pointer-events: none; }
+    .c99c908 { margin-top: .4rem; color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+    .c0d725c { position: relative; z-index: 1; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin: -.55rem auto; padding: 0; border: 3px solid var(--surface); border-radius: 50%; background: color-mix(in srgb,var(--accent) 13%,var(--surface)); color: var(--accent); cursor: pointer; transition: transform .2s ease, background .2s ease; }
+    .c0d725c svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .c0d725c:hover { transform: rotate(180deg); background: color-mix(in srgb,var(--accent) 20%,var(--surface)); }
+    .c43badb { display: grid; gap: .5rem; margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid color-mix(in srgb,var(--accent) 15%,transparent); font-size: .82rem; }
+    .c43badb div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; }
+    .c43badb dt { color: var(--muted); }
+    .c43badb dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .c79584a > .c9c7d72 { width: 100%; margin-top: 1.05rem; }
+    .ce71324 { padding: 2rem; border: 1px solid color-mix(in srgb,var(--text) 10%,transparent); border-radius: calc(var(--radius) * 1.3); background: var(--surface); }
+    .c760fe4 { margin-bottom: 1.3rem; font-size: 1.65rem; font-weight: 550; letter-spacing: -.035em; }
+    .cde3e7f { max-width: 100%; overflow-x: auto; }
+    .ceea8ba { width: 100%; border-collapse: collapse; text-align: left; font-size: .92rem; }
+    .ceea8ba caption { padding-bottom: 1rem; text-align: left; color: var(--muted); }
+    .ceea8ba th, .ceea8ba td { padding: 1rem 1.1rem; border-bottom: 1px solid color-mix(in srgb,var(--text) 9%,transparent); vertical-align: top; overflow-wrap: anywhere; }
+    .ceea8ba th { color: var(--muted); font-weight: 500; }
+    .ceea8ba thead { background: color-mix(in srgb,var(--accent) 5%,var(--surface)); }
+    .ceea8ba tbody tr:last-child > * { border-bottom: 0; }
+    .c5f442a { max-width: 820px; padding-block: 4rem 2rem; }
+    .ca4256d { margin-bottom: 3.3rem; }
+    .c36f26b { margin: 0 0 1.1rem; font: 550 clamp(1.6rem,3vw,2.2rem)/1.2 var(--display); letter-spacing: -.035em; }
+    .cfd5a08 { color: var(--muted); line-height: 1.85; overflow-wrap: anywhere; }
+    .cfd5a08 p { margin-bottom: 1.2rem; }
+    .cfd5a08 strong, .cfd5a08 h3, .cfd5a08 h4 { color: var(--text); }
+    .cfd5a08 ul, .cfd5a08 ol { padding-left: 1.3rem; }
+    .cfd5a08 li { padding-left: .3rem; margin-block: .55rem; }
+    .cfd5a08 li::marker { color: var(--accent); }
+    .cfd5a08 blockquote { margin: 1.5rem 0; padding: 1rem 1.4rem; border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); color: var(--text); }
+    .cfd5a08 img { height: auto; border-radius: var(--radius); }
+    .cfd5a08 pre { overflow-x: auto; padding: 1rem; border-radius: var(--radius); background: var(--surface); }
+    .cfd5a08 code, .cfd5a08 pre { font-family: var(--body); }
+    .c412656 { margin-block: .8rem; border: 1px solid color-mix(in srgb,var(--text) 11%,transparent); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+    .c6ab7e7 { position: relative; padding: 1.3rem 3.5rem 1.3rem 1.4rem; list-style: none; cursor: pointer; color: var(--text); font: 550 1.04rem/1.5 var(--display); }
+    .c6ab7e7::-webkit-details-marker { display: none; }
+    .c6ab7e7::after { content: "+"; position: absolute; right: 1.4rem; top: 1.2rem; color: var(--accent); font-size: 1.3rem; }
+    details[open] > .c6ab7e7::after { content: "−"; }
+    .c412656[open] { border-color: color-mix(in srgb,var(--accent) 35%,var(--surface)); }
+    .c6ab7e7:focus-visible { outline-offset: -5px; }
+    .c3ebd2a { padding: 0 1.4rem 1.4rem; color: var(--muted); overflow-wrap: anywhere; }
+    .c3ebd2a > :last-child { margin-bottom: 0; }
+    .ca36ccc { max-width: 820px; padding-block: 1.5rem 3.5rem; border-top: 1px solid color-mix(in srgb,var(--text) 12%,transparent); }
+    .ca36ccc .c760fe4 { font-size: 1.25rem; }
+    .c85c7c9 { margin: 0; padding-left: 1.25rem; color: var(--muted); font-size: .88rem; }
+    .c78a84e { padding-block: .4rem; padding-left: .25rem; overflow-wrap: anywhere; }
+    .c78a84e a, a.c78a84e { color: var(--text); text-decoration-color: color-mix(in srgb,var(--accent) 45%,transparent); }
+    .c78a84e a:hover, a.c78a84e:hover { color: var(--accent); }
+    .cbcceec { border-top: 1px solid color-mix(in srgb,var(--text) 10%,transparent); }
+    .cff326d { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; min-height: 96px; padding-block: 1.5rem; color: var(--muted); font-size: .8rem; }
+    .cff326d p { margin: 0; }
+    .cff326d a { color: var(--muted); }
+    @media (max-width: 850px) { .cf4af75 { grid-template-columns: minmax(0,1fr); gap: 2.5rem; padding-block: 2.5rem 3.5rem; } .c50cea2 { max-width: 650px; } .c5b2b19 { width: 100%; max-width: 600px; justify-self: center; } h1 { font-size: clamp(2.5rem,7vw,4rem); } .cce4ade { max-width: 60ch; } }
+    @media (max-width: 540px) { .c30b570 { width: calc(100% - 2rem); } .cf1f139 { min-height: 76px; gap: .7rem; } .cf3f3ca { font-size: .95rem; gap: .45rem; } .c01e824 { width: 2rem; height: 2rem; } .c8bd5c0 { gap: .6rem; } .c8bd5c0 > a:not(.c9c7d72) { display: none; } .cf1f139 .c9c7d72 { padding-inline: .85rem; font-size: .8rem; } .ce71324 { padding: 1.25rem; } .ceea8ba th, .ceea8ba td { padding: .8rem .55rem; } .c50cea2 > .c9c7d72 { width: 100%; } .c5f442a { padding-top: 2.8rem; } .cff326d { align-items: flex-start; flex-direction: column; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .c9c7d72, .amount-field { transition: none; } .c9c7d72:hover { transform: none; } }
+  </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
-</defs></svg>
-
-<header class="nav">
-  <a class="brand" href="index.html" aria-label="Scroll Swap home"><img src="icon.svg" alt=""><span>Scroll Swap</span></a>
-  <nav class="nlinks" aria-label="Primary">
-    <a href="#overview">What is it</a>
-    <a href="#compare">Scroll vs Ethereum</a>
-    <a href="#how">How to swap</a>
-    <a href="#fees">Fees &amp; gas</a>
-    <a href="#security">Security</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-  <span class="spacer"></span>
-  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/coin-scroll.svg" alt=""><span>Scroll</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
-  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
-</header>
-
-<main>
-  <section class="hero">
-    <h1>Scroll Swap</h1>
-
-    <section class="card" aria-label="Scroll Swap">
-      <div class="tabs">
-        <button class="tab on" type="button">Swap</button>
-        <button class="tab" type="button">Limit</button>
-        <span class="sp"></span>
-        <button class="ic gear" type="button" aria-label="Settings" data-toast="Settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+  <a class="ccf25da" href="#content">Skip to content</a>
+  <header class="cdcecb8">
+    <nav class="cf1f139 c30b570" aria-label="Primary navigation">
+      <a class="cf3f3ca" href="#top" aria-label="Swap station, top of page">
+        <span class="c01e824" aria-hidden="true"><svg class="ca83ff2" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>
+        Swap station
+      </a>
+      <div class="c8bd5c0">
+        <a href="#facts">Key facts</a>
+        <a href="#sources">Sources</a>
+        <a class="c9c7d72" href="dashboard/">Swap</a>
       </div>
-
-      <div class="promo">
-        <div class="promo-txt">
-          <h2 class="promo-h">Swap tokens on Scroll</h2>
-          <p class="promo-sub">Swap ETH, USDC, USDT, SCR and more on Scroll. Funds must already be on Scroll; gas is paid in ETH.</p>
-        </div>
-        <div class="promo-grid" aria-hidden="true">
-          <span class="pico"><img src="assets/ethereum-eth.svg" alt=""></span>
-          <span class="pico"><img src="assets/coin-scroll.svg" alt=""></span>
-          <span class="pico"><img src="assets/usd-coin-usdc.svg" alt=""></span>
-          <span class="pico"><img src="assets/tether-usdt.svg" alt=""></span>
-        </div>
+    </nav>
+  </header>
+  <div class="c30b570" id="top">
+    <div class="c8e798c"><nav class="ccd7aa5" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Swaps</span> <span>/</span> <span>Scroll Swap</span></nav></div>
+    <section class="cf4af75" aria-labelledby="hero-title">
+      <div class="c50cea2">
+        <p class="c5a6d86">All swap routes</p>
+        <h1 id="hero-title">Scroll <em>Swap</em>.</h1>
+        <p class="cce4ade">A Scroll Swap trades one token for another directly on Scroll, a layer-2 built to match Ethereum's bytecode so contracts behave the same way they do on mainnet, just far cheaper.</p>
+        <a class="c9c7d72" href="dashboard/">Swap <svg class="ca83ff2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
-
-      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Swap</a></div>
+      <aside class="c5b2b19 c79584a" data-from="ETH" aria-labelledby="widget-title">
+        <div class="c47af50">
+          <h2 id="widget-title">Swap</h2>
+          <span class="c34f756">Best route</span>
+        </div>
+        <div class="cb1c976">
+          <div class="c02039e"><span class="c7c02fb">You pay</span></div>
+          <div class="c428f2e">
+            <input id="pay-amount" class="c4b1fbc" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="1" aria-label="Amount you pay">
+            <span class="cf99683">
+              <img class="ce7670e" id="pay-ico" width="22" height="22" alt="" src="assets/tokens/eth.svg">
+              <select id="pay-token" class="c9462bc" aria-label="Token you pay"></select>
+            </span>
+          </div>
+          <div class="c99c908" id="pay-usd">—</div>
+        </div>
+        <button type="button" class="c0d725c" id="swap-switch" aria-label="Switch the two tokens">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13m0 0-3-3m3 3 3-3M17 20V7m0 0-3 3m3-3 3 3"/></svg>
+        </button>
+        <div class="cb1c976">
+          <div class="c02039e"><span class="c7c02fb">You receive</span></div>
+          <div class="c428f2e">
+            <output id="get-amount" class="c4b1fbc" for="pay-amount">—</output>
+            <span class="cf99683">
+              <img class="ce7670e" id="get-ico" width="22" height="22" alt="" src="assets/tokens/usdt.svg">
+              <select id="get-token" class="c9462bc" aria-label="Token you receive"></select>
+            </span>
+          </div>
+          <div class="c99c908" id="get-usd">—</div>
+        </div>
+        <dl class="c43badb">
+          <div><dt>Rate</dt><dd id="swap-rate">—</dd></div>
+          <div><dt>Network fee</dt><dd id="swap-fee">0.3%</dd></div>
+        </dl>
+        <noscript><p class="cd1c785">Enable JavaScript to estimate the swap.</p></noscript>
+        <a class="c9c7d72" href="dashboard/">Swap <svg class="ca83ff2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </aside>
     </section>
+    <section class="ce71324" id="facts" aria-labelledby="facts-title">
+      <h2 class="c760fe4" id="facts-title">Key facts</h2>
+      <div class="cde3e7f"><table class="ceea8ba"><tbody><tr><th scope="row">Network</th><td>Scroll — Ethereum-equivalent zkEVM layer-2</td></tr>
+<tr><th scope="row">Gas token</th><td>ETH (bridged from Ethereum)</td></tr>
+<tr><th scope="row">Swap type</th><td>AMM-based decentralized exchanges</td></tr>
+<tr><th scope="row">Proof system</th><td>zk-SNARK validity proofs</td></tr>
+<tr><th scope="row">Settlement</th><td>Finality anchored to Ethereum L1</td></tr>
+<tr><th scope="row">Custody</th><td>Self-custody — you hold your keys</td></tr></tbody></table></div>
+    </section>
+  </div>
+  <main class="c5f442a c30b570" id="content">
+    <section class="ca4256d"><h2 class="c36f26b">What Is a Scroll Swap?</h2><div class="cfd5a08"><strong>A Scroll Swap is a token trade executed by an automated market maker contract running on Scroll, Ethereum's bytecode-equivalent zkEVM layer-2, instead of on Ethereum mainnet.</strong> You connect a wallet, choose the token you hold and the token you want, and the pool quotes you a rate based on its current reserves. Because Scroll reproduces the EVM at the bytecode level rather than approximating it, the same swap contracts, routers and tooling that work on Ethereum deploy on Scroll largely unchanged, which is part of why liquidity and tooling arrived quickly once the network launched.<h3>Scroll's zkEVM architecture</h3>Scroll batches transactions, executes them off-chain, and generates a zero-knowledge proof that the execution followed Ethereum's own rules before posting a compressed version of the data back to Ethereum. That proof is what lets a Scroll Swap inherit Ethereum's security without repeating Ethereum's gas costs, a design documented in <a href="https://docs.scroll.io/" rel="nofollow noopener" target="_blank">Scroll's own documentation</a>.<h3>Tokens you can swap</h3>ETH and major stablecoins such as USDC are the most liquid pairs on Scroll, and most ERC-20 tokens bridged onto the network can be routed through a swap once a pool exists for them. A token keeps its identity after a Scroll Swap — USDC received from a swap spends exactly like USDC received any other way. Smaller or newer tokens may only trade through a single shallow pool, so it is worth checking how much liquidity actually backs a pair before sizing a trade into it.</div></section>
+<section class="ca4256d"><h2 class="c36f26b">Why Scroll Swap Fees Stay Low</h2><div class="cfd5a08">A Scroll Swap costs a fraction of the same trade on Ethereum mainnet because Scroll moves the expensive part of execution off the base layer. Thousands of transactions are compressed into one proof and one batch of data posted to Ethereum, so the fixed cost of settlement is spread across every user in that batch rather than charged in full to each one. The result is a network where gas is still paid in ETH, but at L2 prices instead of mainnet prices.<h3>Gas paid in ETH on Scroll</h3>Unlike some layer-2s that mint their own gas token, Scroll keeps ETH as the fee currency, so the ETH you bridge over is also what you spend to approve tokens and execute a trade. There is no separate token to acquire before your first trade — just enough ETH on Scroll to cover a handful of transactions. Gas on Scroll still rises and falls with network demand, so a swap during a quiet period typically costs less than the same swap during a busy one, even though both stay well below mainnet prices.</div></section>
+<section class="ca4256d"><h2 class="c36f26b">Scroll Swap Pools and Price Impact</h2><div class="cfd5a08">Most Scroll Swap activity runs through automated market maker pools, where a pair of tokens sits in a shared reserve and the price moves along a formula as each trade shifts the ratio between them. A deep pool barely moves when you trade; a shallow one can move a lot, which is why the same swap size can feel cheap in one pool and expensive in another.<h3>AMM pools explained</h3>Liquidity providers deposit both sides of a pair into a pool and earn a cut of every trade that passes through it. The pool's constant-product or concentrated-liquidity formula sets the exchange rate automatically, the same mechanism <a href="https://docs.uniswap.org/" rel="nofollow noopener" target="_blank">Uniswap's documentation</a> describes for its own markets, several of which are deployed on Scroll.<h3>Slippage tolerance settings</h3>Slippage tolerance is the gap you allow between the quoted rate and the rate your trade actually settles at if the pool moves before your transaction confirms. A tight tolerance protects you from a worse price but can cause the trade to fail in a fast-moving pool; a wider one all but guarantees execution at the cost of a looser floor on what you receive. Most interfaces default to a moderate setting, which is a reasonable starting point for a liquid pair and worth tightening only once you understand how a given pool behaves.</div></section>
+<section class="ca4256d"><h2 class="c36f26b">Approvals Before You Scroll Swap</h2><div class="cfd5a08">An ERC-20 token needs a one-time approval before a router can move it on your behalf, and that approval is the step worth slowing down for. Review the amount being approved rather than clicking through it, since an approval is a standing permission that lasts until you revoke it.<table><thead><tr><th>Approval type</th><th>What it allows</th><th>When to use it</th></tr></thead><tbody><tr><td>Exact amount</td><td>Router can move only this trade's amount</td><td>One-off or unfamiliar pool</td></tr><tr><td>Unlimited</td><td>Router can move any amount, any time</td><td>A pool you trade often</td></tr><tr><td>Revoked</td><td>Router can no longer move the token</td><td>After you stop using a pool</td></tr></tbody></table><h3>Token approvals and allowances</h3>Favor an exact-amount approval over an unlimited one when you are trying a pool for the first time, and periodically check and revoke allowances you no longer need on <a href="https://scrollscan.com/" rel="nofollow noopener" target="_blank">Scrollscan</a>. The fewer standing approvals sit on your wallet, the smaller the exposure any single contract bug or exploit can reach.</div></section>
+<section class="ca4256d"><h2 class="c36f26b">Scroll Swap Step by Step</h2><div class="cfd5a08">The sequence barely changes between pools once you have bridged ETH onto Scroll, which is what makes repeat trading fast.<ul><li>Bridge ETH to Scroll and connect your self-custody wallet to a Scroll DEX.</li><li>Select the token you hold and the token you want, then enter the amount.</li><li>Check the quoted rate, the price impact and your slippage tolerance.</li><li>Approve the token if this is the first time you have traded it on that router.</li><li>Confirm the swap and sign; the new token lands in your wallet within seconds.</li></ul></div></section>
+<section class="ca4256d"><h2 class="c36f26b">Is a Scroll Swap Safe?</h2><div class="cfd5a08">A Scroll Swap through an established decentralized exchange never takes custody of your tokens — the trade settles directly between your wallet and the pool's contract. The risks that remain are the ones any on-chain trade carries: an unverified pool, a stale price, or an approval you granted and forgot about.<h3>Checking a pool before you trade</h3>Confirm the token's contract address matches the project you intend to trade, not just its symbol, since anyone can deploy a token with a familiar name. A quick check against <a href="https://scrollscan.com/" rel="nofollow noopener" target="_blank">Scrollscan</a> or the project's own site settles the question before you commit funds. It is also worth glancing at how much total liquidity a pool holds and how recently it was created — a pair that appeared minutes ago with a tiny reserve carries far more risk than one that has traded steadily for weeks.</div></section>
+<section class="ca4256d"><h2 class="c36f26b">Scroll Swap vs Swapping on Ethereum Mainnet</h2><div class="cfd5a08">The trade logic behind a Scroll Swap is identical to the one you would run on Ethereum mainnet — the same AMM math, the same approval model, often the same router. What changes is cost and settlement path: Scroll executes off-chain and proves the result back to Ethereum, which is the zero-knowledge rollup approach described on <a href="https://ethereum.org/en/developers/docs/scaling/zk-rollups/" rel="nofollow noopener" target="_blank">ethereum.org</a>, while a mainnet swap pays full L1 gas for every step. For a trader moving size regularly, that difference compounds fast, and independent trackers such as <a href="https://l2beat.com/scaling/projects/scroll" rel="nofollow noopener" target="_blank">L2BEAT</a> publish the data behind how that security and cost tradeoff holds up over time.</div></section><section class="ca4256d cfcc9d1" id="related"><h2 class="c36f26b">Related tools</h2><div class="cfd5a08"><ul><li><a href="https://arbitrumswap.github.io/">Arbitrum Swap</a></li><li><a href="https://llama-swap.github.io/">How LlamaSwap works</a></li><li><a href="https://swap-monero.github.io/">Monero Swap</a></li><li><a href="https://swap-polygon.github.io/">Swap Polygon</a></li><li><a href="https://cowswap-app.github.io/">How CowSwap works</a></li></ul></div></section>
+    <details class="c412656"><summary class="c6ab7e7">What exactly happens during a Scroll Swap?</summary><div class="c3ebd2a">An automated market maker contract on Scroll exchanges your token for another at a rate set by the pool's reserves, settling directly between your wallet and the contract with no custodial step.</div></details>
+<details class="c412656"><summary class="c6ab7e7">Why is a Scroll Swap cheaper than swapping on Ethereum?</summary><div class="c3ebd2a">Scroll batches many transactions, proves their correctness with a single zero-knowledge proof, and posts compressed data to Ethereum, spreading the settlement cost across every user instead of charging each trade the full mainnet gas price.</div></details>
+<details class="c412656"><summary class="c6ab7e7">What token do I need to pay for a Scroll Swap?</summary><div class="c3ebd2a">ETH. Scroll keeps ETH as its gas currency rather than minting a separate token, so the ETH you bridge over also covers approvals and swap transactions.</div></details>
+<details class="c412656"><summary class="c6ab7e7">What is price impact on a Scroll Swap?</summary><div class="c3ebd2a">Price impact is how far your trade moves the pool's rate away from the quote you saw before confirming. It grows with trade size relative to the pool's depth, so larger trades in shallow pools see more impact.</div></details>
+<details class="c412656"><summary class="c6ab7e7">Do I need to approve a token before I can swap it?</summary><div class="c3ebd2a">Yes, for any ERC-20 token the first time a given router trades it. Choosing an exact-amount approval over an unlimited one limits what that router can ever move.</div></details>
+<details class="c412656"><summary class="c6ab7e7">Does a Scroll Swap ever take custody of my tokens?</summary><div class="c3ebd2a">No. The trade settles directly between your self-custody wallet and the pool's contract, and your tokens never sit with an exchange operator at any point.</div></details>
+<details class="c412656"><summary class="c6ab7e7">Can I verify a Scroll Swap transaction after it settles?</summary><div class="c3ebd2a">Yes. Every Scroll Swap transaction is public and can be looked up by wallet address or transaction hash on a Scroll block explorer to confirm exactly what was sent and received.</div></details>
+  </main>
+  <section class="ca36ccc c30b570" id="sources" aria-labelledby="sources-title">
+    <h2 class="c760fe4" id="sources-title">Sources</h2>
+    <ul class="c85c7c9"><li><a class="c78a84e" href="https://docs.scroll.io/" rel="nofollow noopener" target="_blank">Scroll documentation</a></li>
+<li><a class="c78a84e" href="https://scrollscan.com/" rel="nofollow noopener" target="_blank">Scrollscan</a></li>
+<li><a class="c78a84e" href="https://l2beat.com/scaling/projects/scroll" rel="nofollow noopener" target="_blank">Scroll on L2BEAT</a></li>
+<li><a class="c78a84e" href="https://docs.uniswap.org/" rel="nofollow noopener" target="_blank">Uniswap documentation</a></li></ul>
   </section>
-
-  <section class="learn" id="learn">
-    <p class="learn-h">Learn about swapping on Scroll</p>
-    <div class="lrow">
-      <details class="lcard" name="learn" id="overview"><summary><span>What is it</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What is Scroll Swap</h2>
-<p><strong>Scroll Swap</strong> is a non-custodial interface for trading tokens on Scroll, a zkEVM rollup on Ethereum. It sends your order through DEX routing, shows a quote, and you sign the transaction from your own wallet.</p>
-<h3>What you can swap</h3>
-<p>ETH, USDC, USDT, SCR and other tokens that have liquidity on Scroll. Availability depends on the pools and routes found at the time of your quote.</p>
-<h3>Funds must already be on Scroll</h3>
-<p>A swap happens on one network. If your assets are on Ethereum, bridge them to Scroll first, then swap. Learn more in the <a href="https://docs.scroll.io/en/home/" target="_blank" rel="nofollow noopener">Scroll docs</a>.</p></div></details>
-
-      <details class="lcard" name="learn" id="compare"><summary><span>Scroll vs Ethereum</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Scroll vs Ethereum mainnet</h2>
-<p>Both networks run the same kind of smart contracts and DEXs. They differ in where transactions execute and how they are paid for and finalized.</p>
-<div class="tbl"><table>
-<caption>Swapping on Scroll vs swapping on Ethereum mainnet</caption>
-<thead><tr><th scope="col"></th><th scope="col">Scroll</th><th scope="col">Ethereum mainnet</th></tr></thead>
-<tbody>
-<tr><th scope="row">Gas</th><td>generally lower than on mainnet</td><td>generally higher, varies with demand</td></tr>
-<tr><th scope="row">Settlement</th><td>executes on the zkEVM rollup, proven back to Ethereum with validity proofs</td><td>settles directly on Ethereum</td></tr>
-<tr><th scope="row">Liquidity</th><td>pools on Scroll only, usually narrower than mainnet</td><td>the deepest pools for most major pairs</td></tr>
-<tr><th scope="row">Gas token</th><td>ETH</td><td>ETH</td></tr>
-</tbody>
-</table></div>
-<h3>In practice</h3>
-<p>Scroll tends to suit smaller, more frequent swaps where gas matters. For very large trades, compare the quote against deeper mainnet liquidity first.</p></div></details>
-
-      <details class="lcard" name="learn" id="how"><summary><span>How to swap</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How to swap on Scroll</h2>
-<h3>Route and quote</h3>
-<p>The interface searches Scroll DEX pools for a route, then shows the expected output, price impact and a slippage tolerance. Nothing is signed until you confirm the quote.</p>
-<h3>Step by step</h3>
-<ol>
-<li>Make sure your funds are on Scroll. If they are on Ethereum, bridge them first.</li>
-<li>Connect your wallet and pick the sell token and the buy token.</li>
-<li>Enter an amount and review the quote, route and estimated gas.</li>
-<li>Approve the sell token once if it is an ERC-20 you have not swapped from this wallet before. Native ETH needs no approval.</li>
-<li>Sign the swap; it settles on Scroll and the bought token arrives in your wallet.</li>
-</ol></div></details>
-
-      <details class="lcard" name="learn" id="fees"><summary><span>Fees &amp; gas</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What a swap on Scroll costs</h2>
-<h3>Gas in ETH</h3>
-<p>Gas on Scroll is paid in ETH, including for approvals and swaps. Keep some ETH on Scroll even if you trade mainly in USDC, USDT or SCR, or you will not be able to sign.</p>
-<h3>Trading cost</h3>
-<p>A swap carries price impact, your slippage tolerance and any pool or aggregator fee. All of these are reflected in the quoted output, so the quote is the number to compare.</p>
-<h3>Bridging is separate</h3>
-<p>Moving funds from Ethereum to Scroll is its own transaction with its own gas and any bridge fee. It is not part of the swap quote.</p></div></details>
-
-      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Staying safe</h2>
-<h3>Non-custodial by design</h3>
-<p>You connect your own wallet and sign every transaction yourself. The interface routes and quotes; it never holds your funds or keys.</p>
-<h3>Before you sign</h3>
-<ul>
-<li>Confirm you are on the Scroll network in your wallet, not Ethereum or another chain.</li>
-<li>Verify token contract addresses; lookalike tokens and fake stablecoins are common.</li>
-<li>Approve only what you need and revoke old <a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" target="_blank" rel="nofollow noopener">ERC-20</a> allowances you no longer use.</li>
-<li>Check the quote, price impact and slippage before confirming.</li>
-<li>Smart contracts and bridges can contain bugs, so risk is never zero.</li>
-</ul></div></details>
-
-      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>Scroll Swap FAQ</h2>
-<h3>What is Scroll Swap?</h3>
-<p>Scroll Swap is a non-custodial interface for swapping tokens such as ETH, USDC, USDT and SCR on Scroll. It routes your order through DEX liquidity and you sign the transaction from your own wallet.</p>
-<h3>Do I need to bridge to Scroll before I swap?</h3>
-<p>Yes. Swaps run on Scroll only, so the tokens you want to sell must already be on Scroll. If they are on Ethereum, bridge them first, then come back to swap.</p>
-<h3>What do I pay gas in on Scroll?</h3>
-<p>Gas on Scroll is paid in ETH. Keep a small ETH balance on Scroll to cover approvals and swaps, even if your trading funds are in another token.</p>
-<h3>Is swapping on Scroll cheaper than on Ethereum mainnet?</h3>
-<p>Gas is generally lower on Scroll because transactions execute on a rollup. Liquidity is usually narrower than on mainnet, so check the price impact in the quote, especially on larger trades.</p>
-<h3>Does Scroll Swap hold my funds or keys?</h3>
-<p>No. You connect your own wallet and sign each transaction yourself. The interface never has custody of your tokens or your private keys.</p>
-<h3>Why does the quote differ from the amount I receive?</h3>
-<p>Prices can move between quote and execution, so the final output can differ within your slippage tolerance. If the price moves beyond that tolerance, the transaction reverts and you only pay gas.</p></div></details>
+  <footer class="cbcceec">
+    <div class="cff326d c30b570">
+      <p>Updated Dec 02, 2026</p>
+      <a href="#top">Back to top ↑</a>
     </div>
-  </section>
-</main>
-
-<footer>
-  <div class="foot"><span>&copy; 2026 Scroll Swap</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; Scroll</span></div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(function(){
-"use strict";
-var tabs=[].slice.call(document.querySelectorAll('.tab'));
-tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
-
-var toast=document.getElementById('toast'),tT;
-function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
-[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
-
-function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
-window.addEventListener('hashchange',openHash);openHash();
-[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
-})();
-</script>
-</body></html>
+  </footer>
+  <script>
+    (() => {
+      const TOKENS = [
+        { s: 'ETH', f: 'eth', p: 2550 }, { s: 'BTC', f: 'btc', p: 62000 },
+        { s: 'USDT', f: 'usdt', p: 1 }, { s: 'USDC', f: 'usdc', p: 1 },
+        { s: 'BNB', f: 'bnb', p: 585 }, { s: 'SOL', f: 'sol', p: 145 },
+        { s: 'ARB', f: 'arb', p: 0.62 }, { s: 'OP', f: 'optimism', p: 1.65 },
+        { s: 'MATIC', f: 'polygon', p: 0.42 }, { s: 'AVAX', f: 'avalanche', p: 27 },
+        { s: 'SUI', f: 'sui', p: 1.35 }, { s: 'LTC', f: 'ltc', p: 72 },
+        { s: 'TRX', f: 'trx', p: 0.16 }, { s: 'XMR', f: 'xmr', p: 155 },
+        { s: 'XRP', f: 'xrp', p: 0.52 }, { s: 'ZEC', f: 'zec', p: 32 }
+      ];
+      const FEE = 0.003;
+      const $ = (id) => document.getElementById(id);
+      const payAmt = $('pay-amount'), payTok = $('pay-token'), payUsd = $('pay-usd'), payIco = $('pay-ico');
+      const getAmt = $('get-amount'), getTok = $('get-token'), getUsd = $('get-usd'), getIco = $('get-ico');
+      const rateEl = $('swap-rate');
+      const tok = (s) => TOKENS.find((t) => t.s === s);
+      const num = (n) => new Intl.NumberFormat('en', { maximumFractionDigits: n >= 1 ? 4 : 6 }).format(n);
+      const usd = (v) => '~$' + new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+      TOKENS.forEach((t) => {
+        [payTok, getTok].forEach((sel) => { const o = document.createElement('option'); o.value = t.s; o.textContent = t.s; sel.appendChild(o); });
+      });
+      const widget = document.querySelector('.c79584a');
+      const defFrom = (widget && widget.dataset.from) || 'ETH';
+      const fromOk = TOKENS.some((t) => t.s === defFrom) ? defFrom : 'ETH';
+      payTok.value = fromOk;
+      getTok.value = (fromOk === 'USDT') ? 'ETH' : 'USDT';
+      const calc = () => {
+        const pf = tok(payTok.value), gt = tok(getTok.value);
+        payIco.src = 'assets/tokens/' + pf.f + '.svg'; payIco.alt = pf.s;
+        getIco.src = 'assets/tokens/' + gt.f + '.svg'; getIco.alt = gt.s;
+        rateEl.textContent = '1 ' + pf.s + ' ≈ ' + num(pf.p / gt.p) + ' ' + gt.s;
+        const a = parseFloat(payAmt.value);
+        if (!Number.isFinite(a) || a <= 0) { getAmt.textContent = '—'; payUsd.textContent = '—'; getUsd.textContent = '—'; return; }
+        const out = a * (pf.p / gt.p) * (1 - FEE);
+        getAmt.textContent = num(out) + ' ' + gt.s;
+        payUsd.textContent = usd(a * pf.p);
+        getUsd.textContent = usd(out * gt.p);
+      };
+      const distinct = (changed, other) => { if (changed.value === other.value) { other.value = (TOKENS.find((t) => t.s !== changed.value) || TOKENS[0]).s; } };
+      payAmt.addEventListener('input', calc);
+      payTok.addEventListener('change', () => { distinct(payTok, getTok); calc(); });
+      getTok.addEventListener('change', () => { distinct(getTok, payTok); calc(); });
+      $('swap-switch').addEventListener('click', () => { const t = payTok.value; payTok.value = getTok.value; getTok.value = t; calc(); });
+      calc();
+    })();
+  </script>
+</body>
+</html>
